@@ -35,9 +35,8 @@ test.describe('XPath Table Tests', () => {
     ]);
 
     await (await labPage.getHeaderElementByText('Тест↓')).click();
-    const resetTable = await labPage.getTableData();
-    expect(resetTable.headers).toEqual(['Тест↑', 'Статус↕', 'Тривалість↕']);
-    expect(resetTable.rows).toEqual([
+    expect(table.headers).toEqual(['Тест↑', 'Статус↕', 'Тривалість↕']);
+    expect(table.rows).toEqual([
         ['','Авторизація', 'Passed', '8.4 s'],
         ['','Завантаження файлу', 'Skipped', '0.0 s'],
         ['','Пошук за тегом', 'Passed', '5.7 s'],
@@ -48,7 +47,7 @@ test.describe('XPath Table Tests', () => {
 
    test('table checkboxes works', async ({ page }) => {
     const labPage = await new LabPage(page).goto();
-    await (await labPage.getRowChecstringTextColumn('Авторизація')).check();
+    await (await labPage.getRowCheckboxByTextColumn('Авторизація')).check();
     await (await labPage.getRowCheckboxByTextColumn('Пошук за тегом')).check();
     await (await labPage.getRowCheckboxByTextColumn('Створення статті')).check();
     await (await labPage.getRowCheckboxByTextColumn('Завантаження файлу')).check();

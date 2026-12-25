@@ -47,7 +47,7 @@ export class LabPage {
     const checkboxLocator = rowLocator.locator('input[type="checkbox"]');
     return checkboxLocator;
   }
- async getSelectedCount(): Promise<number> {
+ async getSelectedCount(): Promise<string> {
     return await this.counter.textContent();
    
   }
