@@ -2,9 +2,6 @@ import {test,expect} from '@playwright/test';
 import {LabPage} from '../pages/lab.page';
 
 test.describe('XPath Table Tests', () => {
-    // labPage.page.getByRole('checkbox', { name: 'Вибрати Авторизація' }).click();
-
-
     test('table has five total rows and three labeled columns', async ({ page }) => {
     const labPage = await new LabPage(page).goto();
     const table = await labPage.getTableData();

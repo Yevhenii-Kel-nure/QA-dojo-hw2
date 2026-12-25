@@ -9,9 +9,9 @@ export class LabPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.header = page.locator('h1');
-    this.table = page.locator('table');
-    this.counter = page.getByTestId('interactions-selected-count');
+    this.header = page.locator('xpath=//h1');
+    this.table = page.locator('xpath=//table');
+    this.counter = page.locator("xpath=//*[@data-testid='interactions-selected-count']");
   }
 
   async goto(): Promise<this> {
@@ -21,37 +21,39 @@ export class LabPage {
 
   async getTableData(): Promise<Grid> {
     await this.table.waitFor({ state: 'visible' });
-    const headers = (await this.table.locator('thead th button').allTextContents())
+    const headers = (await this.table.locator('xpath=./thead/tr/th/button').allTextContents())
       .map((header) => header.trim())
       .filter(Boolean);
-    const rowCount = await this.table.locator('tr').count();
-    const rows = await this.table.locator('tbody tr').all();
+    const rowCount = await this.table.locator('xpath=.//tr').count();
+    const rows = await this.table.locator('xpath=./tbody/tr').all();
     const rowContents: string[][] = [];
 
     for (const row of rows) {
-      rowContents.push(await row.locator('td').allTextContents());
+      rowContents.push(await row.locator('xpath=./td').allTextContents());
     }
 
     return new Grid(headers, rowContents, rowCount);
   }
 
   async getHeaderElementByText(headerText: string): Promise<Locator> {
-    const headerLocator = this.table.locator('thead th button', { hasText: headerText });
+    const headerLocator = this.table.locator(
+      `xpath=./thead/tr/th/button[contains(normalize-space(.), "${headerText}")]`,
+    );
     await headerLocator.waitFor({ state: 'visible' });
     return headerLocator;
   }
 
- async getRowCheckboxByTextColumn(rowText: string): Promise<Locator> { 
-    const rowLocator = this.table.locator('tbody tr', { hasText: rowText });
+  async getRowCheckboxByTextColumn(rowText: string): Promise<Locator> {
+    const rowLocator = this.table.locator(
+      `xpath=./tbody/tr[contains(normalize-space(.), "${rowText}")]`,
+    );
     await rowLocator.waitFor({ state: 'visible' });
-    const checkboxLocator = rowLocator.locator('input[type="checkbox"]');
-    return checkboxLocator;
-  }
- async getSelectedCount(): Promise<string> {
-    return await this.counter.textContent();
-   
+    return rowLocator.locator("xpath=.//input[@type='checkbox']");
   }
 
+  async getSelectedCount(): Promise<string> {
+    return await this.counter.textContent();
+  }
 }
 
 export class Grid {
