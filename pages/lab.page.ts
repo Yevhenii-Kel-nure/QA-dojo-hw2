@@ -52,7 +52,7 @@ export class LabPage {
   }
 
   async getSelectedCount(): Promise<string> {
-    return await this.counter.textContent();
+    return await this.counter.innerText();
   }
 }
 

@@ -2,6 +2,9 @@ import {test,expect} from '@playwright/test';
 import {LabPage} from '../pages/lab.page';
 
 test.describe('XPath Table Tests', () => {
+    // labPage.page.getByRole('checkbox', { name: 'Вибрати Авторизація' }).click();
+
+
     test('table has five total rows and three labeled columns', async ({ page }) => {
     const labPage = await new LabPage(page).goto();
     const table = await labPage.getTableData();
@@ -45,16 +48,27 @@ test.describe('XPath Table Tests', () => {
    test('table checkboxes works', async ({ page }) => {
     const labPage = await new LabPage(page).goto();
     await (await labPage.getRowCheckboxByTextColumn('Авторизація')).check();
+    expect(await labPage.getSelectedCount()).toBe('Вибрано: 1');
+
     await (await labPage.getRowCheckboxByTextColumn('Пошук за тегом')).check();
+    expect(await labPage.getSelectedCount()).toBe('Вибрано: 2');
+
     await (await labPage.getRowCheckboxByTextColumn('Створення статті')).check();
+    expect(await labPage.getSelectedCount()).toBe('Вибрано: 3');
+
     await (await labPage.getRowCheckboxByTextColumn('Завантаження файлу')).check();
-    let counter = await labPage.getSelectedCount();
-    expect(counter).toBe('Вибрано: 4');
+    expect(await labPage.getSelectedCount()).toBe('Вибрано: 4');
+
     await (await labPage.getRowCheckboxByTextColumn('Авторизація')).uncheck();
+    expect(await labPage.getSelectedCount()).toBe('Вибрано: 3');
+
     await (await labPage.getRowCheckboxByTextColumn('Пошук за тегом')).uncheck();
+    expect(await labPage.getSelectedCount()).toBe('Вибрано: 2');
+
     await (await labPage.getRowCheckboxByTextColumn('Створення статті')).uncheck();
+    expect(await labPage.getSelectedCount()).toBe('Вибрано: 1');
+
     await (await labPage.getRowCheckboxByTextColumn('Завантаження файлу')).uncheck();
-    counter = await labPage.getSelectedCount();
-    expect(counter).toBe('Вибрано: 0');
+    expect(await labPage.getSelectedCount()).toBe('Вибрано: 0');
    });
 });
